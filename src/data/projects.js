@@ -4,7 +4,8 @@ export const projects = [
   {
     id: 'moodify',
     name: 'Moodify — Emotional Wellness Web App',
-    short: 'A full-stack mood-tracking app with music, diary, relax and mood-tracker modules.',
+    short:
+      'A full-stack mood-tracking app with music, diary, relax and mood-tracker modules.',
     description:
       'Built a full-stack mood-tracking app with music, diary, relax and mood-tracker modules. Diary entries and mood logs persist with localStorage. The UI is responsive and mobile-first, with dark mode, breathing exercises, ambient sounds and weekly streak tracking.',
     highlights: [
@@ -15,24 +16,26 @@ export const projects = [
     ],
     tech: ['Next.js', 'TypeScript', 'CSS Modules', 'localStorage'],
     github: 'https://github.com/prachigarad/modify',
-    live: null,
-    image: null,
+    live: 'https://moodify-sigma-rose.vercel.app/login',
+    image: '/portfolio.png',
   },
   {
-    id: 'craft-nesting',
-    name: 'Craft Nesting — Clothing Shop Management System',
-    short: 'Diploma project: a clothing shop with product browsing, cart and an admin panel.',
+    id: 'portfolio',
+    name: 'Developer Portfolio Website',
+    short:
+      'My personal portfolio with dark/light theme, live experience calculator and project filtering.',
     description:
-      'Diploma project. Built product listing, product detail and cart functionality, plus a basic order flow with a simulated payment process. Created admin-side features for managing products and viewing orders, backed by a MySQL database queried and managed using DBeaver.',
+      'Built a responsive personal portfolio with React, Vite and Framer Motion. It includes a dark/light theme with saved preference, an experience counter that updates automatically from my joining date, filterable project cards, a live GitHub repository feed and a downloadable resume. Deployed on Vercel.',
     highlights: [
-      'Product listing, product detail and cart',
-      'Basic order flow with a simulated payment process',
-      'Admin features to manage products and view orders',
-      'MySQL database managed with DBeaver',
+      'Dark/light theme saved in localStorage',
+      'Experience calculator that updates daily from the joining date',
+      'Project filtering by technology and a details popup',
+      'Live public repository feed from the GitHub API',
+      'Responsive layout with a mobile navigation menu',
     ],
-    tech: ['HTML', 'CSS', 'JavaScript', 'MySQL', 'XAMPP'],
-    github: null,
-    live: null,
-    image: null,
+    tech: ['React.js', 'JavaScript', 'Vite', 'Framer Motion', 'CSS3'],
+    github: 'https://github.com/prachigarad/portfolio',
+    live: 'https://prachi-garad-portfolio.vercel.app/',
+    image: 'moodify.png',
   },
 ];
