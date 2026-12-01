@@ -16,8 +16,8 @@ export const projects = [
     ],
     tech: ['Next.js', 'TypeScript', 'CSS Modules', 'localStorage'],
     github: 'https://github.com/prachigarad/modify',
-    live: 'https://moodify-sigma-rose.vercel.app/login',
-    image: '/portfolio.png',
+    live: 'https://moodify-sigma-rose.vercel.app/',
+    image: 'moodify.png',
   },
   {
     id: 'portfolio',
@@ -36,6 +36,6 @@ export const projects = [
     tech: ['React.js', 'JavaScript', 'Vite', 'Framer Motion', 'CSS3'],
     github: 'https://github.com/prachigarad/portfolio',
     live: 'https://prachi-garad-portfolio.vercel.app/',
-    image: 'moodify.png',
+    image: '/portfolio.png ',
   },
 ];
