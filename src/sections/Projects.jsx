@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ExternalLink, Eye, X, Code2, Lock } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Eye, Search, X, Code2, Lock } from 'lucide-react';
 import { Github } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import Reveal from '../components/Reveal';
@@ -29,16 +29,20 @@ function ProjectLink({ project }) {
   );
 }
 
-function Modal({ project, onClose }) {
+function Modal({ project, onClose, onPrev, onNext }) {
   useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose();
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      else if (e.key === 'ArrowLeft' && onPrev) onPrev();
+      else if (e.key === 'ArrowRight' && onNext) onNext();
+    };
     document.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
     };
-  }, [onClose]);
+  }, [onClose, onPrev, onNext]);
 
   return (
     <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
@@ -54,6 +58,12 @@ function Modal({ project, onClose }) {
           {project.live && <a className="btn primary" href={project.live} target="_blank" rel="noopener noreferrer"><ExternalLink size={17} /> Live demo</a>}
           {!project.github && !project.live && <span className="no-link"><Lock size={14} /> No public repository or live link</span>}
         </div>
+        {(onPrev || onNext) && (
+          <div className="modal-nav">
+            <button className="btn ghost sm" onClick={onPrev} disabled={!onPrev}><ChevronLeft size={16} /> Previous</button>
+            <button className="btn ghost sm" onClick={onNext} disabled={!onNext}>Next <ChevronRight size={16} /></button>
+          </div>
+        )}
       </motion.div>
     </motion.div>
   );
@@ -82,7 +92,15 @@ export default function Projects() {
   const tags = useMemo(() => ['All', ...Array.from(new Set(projects.flatMap((p) => p.tech)))], []);
   const [filter, setFilter] = useState('All');
   const [selected, setSelected] = useState(null);
-  const visible = projects.filter((p) => filter === 'All' || p.tech.includes(filter));
+  const [query, setQuery] = useState('');
+  const visible = projects.filter((p) => {
+    const q = query.trim().toLowerCase();
+    const hay = `${p.name} ${p.short} ${p.tech.join(' ')}`.toLowerCase();
+    return (filter === 'All' || p.tech.includes(filter)) && (!q || hay.includes(q));
+  });
+  const sel = selected ? visible.findIndex((p) => p.id === selected.id) : -1;
+  const goPrev = sel > 0 ? () => setSelected(visible[sel - 1]) : undefined;
+  const goNext = sel >= 0 && sel < visible.length - 1 ? () => setSelected(visible[sel + 1]) : undefined;
 
   return (
     <section id="projects" className="section alt">
@@ -95,6 +113,12 @@ export default function Projects() {
             ))}
           </div>
         </Reveal>
+
+        <Reveal className="project-search" delay={0.08}>
+          <Search size={16} />
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search projects or technologies…" aria-label="Search projects" />
+        </Reveal>
+        {visible.length === 0 && <p className="muted center">No projects match your search.</p>}
 
         <motion.div layout className="projects-grid">
           <AnimatePresence mode="popLayout">
@@ -120,7 +144,7 @@ export default function Projects() {
           <GithubRepos />
         </Reveal>
       </div>
-      <AnimatePresence>{selected && <Modal key="modal" project={selected} onClose={() => setSelected(null)} />}</AnimatePresence>
+      <AnimatePresence>{selected && <Modal key="modal" project={selected} onClose={() => setSelected(null)} onPrev={goPrev} onNext={goNext} />}</AnimatePresence>
     </section>
   );
 }

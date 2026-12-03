@@ -2,8 +2,12 @@ import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import { profile } from '../data/profile';
 import { GraduationCap, Award } from 'lucide-react';
+import useExperience from '../hooks/useExperience';
+import { JOINING_DATE } from '../data/config';
 
 export default function About() {
+  const exp = useExperience(JOINING_DATE);
+  const expValue = exp.years >= 1 ? `${exp.years}+ yrs` : `${exp.months}+ mo`;
   return (
     <section id="about" className="section">
       <div className="container">
@@ -18,7 +22,7 @@ export default function About() {
             <div className="stat-row">
               {profile.highlights.map((h) => (
                 <div className="stat glass" key={h.label}>
-                  <strong>{h.value}</strong>
+                  <strong>{h.label === 'Hands-on experience' ? expValue : h.value}</strong>
                   <span>{h.label}</span>
                 </div>
               ))}

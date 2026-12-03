@@ -1,4 +1,5 @@
-import { GraduationCap } from 'lucide-react';
+import { Award, ExternalLink, GraduationCap } from 'lucide-react';
+import { certifications } from '../data/certifications';
 import SectionHeading from '../components/SectionHeading';
 import Reveal from '../components/Reveal';
 import { education } from '../data/education';
@@ -23,6 +24,20 @@ export default function Education() {
             </Reveal>
           ))}
         </ol>
+        {certifications.length > 0 && (
+          <Reveal className="certs">
+            <h3>Certifications</h3>
+            <ul className="cert-list">
+              {certifications.map((c) => (
+                <li key={c.name} className="glass cert">
+                  <Award size={20} />
+                  <div><strong>{c.name}</strong><span>{c.issuer}</span></div>
+                  {c.url && <a href={c.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${c.name} certificate`}><ExternalLink size={16} /></a>}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
       </div>
     </section>
   );

@@ -1,20 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Command, Menu, X } from 'lucide-react';
+import { navLinks } from '../data/nav';
 import ThemeToggle from './ThemeToggle';
 import useActiveSection from '../hooks/useActiveSection';
 
-const links = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'education', label: 'Education' },
-  { id: 'contact', label: 'Contact' },
-];
+const links = navLinks;
 const ids = links.map((l) => l.id);
 
-export default function Navbar({ theme, onToggleTheme }) {
+export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const active = useActiveSection(ids);
@@ -52,6 +45,7 @@ export default function Navbar({ theme, onToggleTheme }) {
           ))}
         </ul>
         <div className="nav-actions">
+          <button className="icon-btn palette-btn" onClick={onOpenPalette} aria-label="Open command palette (Ctrl+K)" title="Command palette (Ctrl+K)"><Command size={18} /></button>
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button className="icon-btn menu-btn" onClick={() => setOpen((o) => !o)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
             {open ? <X size={20} /> : <Menu size={20} />}

@@ -1,13 +1,19 @@
 import { useState } from 'react';
-import { Check, Copy, Mail, Phone, Send } from 'lucide-react';
+import { Check, Clock, Contact as ContactIcon, Copy, Loader2, Mail, Phone, Send } from 'lucide-react';
+import useClock from '../hooks/useClock';
+import { downloadVCard } from '../utils/vcard';
 import { Github, Linkedin } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import Reveal from '../components/Reveal';
 import { profile } from '../data/profile';
 
+const FORM_ID = import.meta.env.VITE_FORMSPREE_ID; // optional: formspree.io form id
+
 export default function Contact() {
+  const clock = useClock('Asia/Kolkata');
   const [copied, setCopied] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', message: '', website: '' }); // 'website' = honeypot
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
 
   const copyEmail = async () => {
     try {
@@ -26,12 +32,30 @@ export default function Contact() {
 
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  // No backend: opens the visitor's own email app with the message pre-filled.
-  const onSubmit = (e) => {
-    e.preventDefault();
+  const mailto = () => {
     const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
     const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.name} (${form.email})`);
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+  };
+
+  // Sends directly via Formspree when VITE_FORMSPREE_ID is set; otherwise opens the email app.
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    if (form.website) return; // bots fill the hidden field
+    if (!FORM_ID) return mailto();
+    setStatus('sending');
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORM_ID}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name: form.name, email: form.email, message: form.message }),
+      });
+      if (!res.ok) throw new Error('failed');
+      setStatus('sent');
+      setForm({ name: '', email: '', message: '', website: '' });
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -57,6 +81,10 @@ export default function Contact() {
               <Github size={20} />
               <div><span>GitHub</span><a href={profile.github} target="_blank" rel="noopener noreferrer">github.com/{profile.githubUser}</a></div>
             </div>
+            <div className="contact-extra">
+              <span className="clock"><Clock size={15} /> Local time in Pune: <strong>{clock} IST</strong></span>
+              <button className="btn secondary sm" onClick={downloadVCard}><ContactIcon size={16} /> Save my contact</button>
+            </div>
             <p className="sr-only" aria-live="polite">{copied ? 'Email copied to clipboard' : ''}</p>
           </Reveal>
 
@@ -65,8 +93,15 @@ export default function Contact() {
               <label>Name<input name="name" value={form.name} onChange={onChange} required autoComplete="name" /></label>
               <label>Email<input type="email" name="email" value={form.email} onChange={onChange} required autoComplete="email" /></label>
               <label>Message<textarea name="message" rows={5} value={form.message} onChange={onChange} required /></label>
-              <button className="btn primary" type="submit"><Send size={17} /> Open in email app</button>
-              <p className="form-note">This site has no backend. Submitting opens your email app with this message addressed to me; nothing is sent until you press send there.</p>
+              <input name="website" value={form.website} onChange={onChange} tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
+              <button className="btn primary" type="submit" disabled={status === 'sending'}>
+                {status === 'sending' ? <><Loader2 size={17} className="spin" /> Sending…</> : <><Send size={17} /> {FORM_ID ? 'Send message' : 'Open in email app'}</>}
+              </button>
+              <p className="form-status" role="status" aria-live="polite">
+                {status === 'sent' && 'Thanks! Your message was sent. I will get back to you soon.'}
+                {status === 'error' && <>Something went wrong. <button type="button" className="link-btn" onClick={mailto}>Email me instead</button>.</>}
+              </p>
+              {!FORM_ID && <p className="form-note">Submitting opens your email app with this message addressed to me; nothing is sent until you press send there.</p>}
             </form>
           </Reveal>
         </div>

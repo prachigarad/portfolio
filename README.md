@@ -27,7 +27,9 @@ To add a project screenshot, put the image in `public/` (e.g. `public/moodify.pn
 `src/hooks/useExperience.js` computes years / months / days between `JOINING_DATE` and today using calendar arithmetic (month lengths and leap years handled) and refreshes at midnight. Nothing is hardcoded.
 
 ## Contact form
-There is no backend. The form opens the visitor's email app with the message pre-filled (`mailto:`). To receive messages directly, connect a service such as Formspree or EmailJS and replace `onSubmit` in `src/sections/Contact.jsx`; store any keys as Vercel environment variables (`VITE_*`).
+Set `VITE_FORMSPREE_ID` (see `.env.example`, and add it in Vercel → Settings → Environment Variables) to receive messages directly in your inbox, with a spam honeypot and success/error states. If it is not set, the form falls back to `mailto:`.
+
+Original note: there is no backend. The form opens the visitor's email app with the message pre-filled (`mailto:`). To receive messages directly, connect a service such as Formspree or EmailJS and replace `onSubmit` in `src/sections/Contact.jsx`; store any keys as Vercel environment variables (`VITE_*`).
 
 ## GitHub repo feed
 Uses the public GitHub REST API (no auth, unauthenticated rate limit applies). If unavailable, a link to your GitHub profile is shown instead.
