@@ -20,6 +20,8 @@ export default function Cursor() {
       el.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
       raf = requestAnimationFrame(loop);
     };
+
+
     window.addEventListener('mousemove', move, { passive: true });
     window.addEventListener('mouseover', over, { passive: true });
     raf = requestAnimationFrame(loop);
@@ -29,6 +31,5 @@ export default function Cursor() {
       cancelAnimationFrame(raf);
     };
   }, []);
-
   return <div ref={ref} className="cursor" aria-hidden="true" />;
 }
