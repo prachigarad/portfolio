@@ -41,4 +41,24 @@ export const projects = [
     live: 'https://prachi-garad-portfolio.vercel.app/',
     image: '/portfolio.webp',
   },
+
+  {
+    id: 'componentGallery',
+    name: 'Component Gallery — UI Component Library',
+    short:
+      'An interactive collection of reusable frontend UI components with live previews and examples.',
+    description:
+      'Built a responsive component gallery showcasing reusable UI components and frontend design elements. The project provides an organized way to explore, preview and understand different UI components, with a focus on clean design, usability and responsive layouts.',
+    highlights: [
+      'Collection of reusable UI components',
+      'Interactive component previews',
+      'Organized component showcase',
+      'Responsive layout for desktop and mobile',
+      'Clean and user-friendly interface',
+    ],
+    tech: ['React.js', 'JavaScript', 'HTML5', 'CSS3'],
+    github: 'https://github.com/prachigarad/Component-Gallery.git',
+    live: 'https://component-gallerylab.vercel.app/',
+    image: '/component.png',
+  },
 ];
