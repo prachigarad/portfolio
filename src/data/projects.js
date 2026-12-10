@@ -61,4 +61,24 @@ export const projects = [
     live: 'https://component-gallerylab.vercel.app/',
     image: '/component.png',
   },
+  {
+    id: 'devPulse',
+    name: 'DevPulse — Developer Productivity Dashboard',
+    short:
+      'A developer productivity app for managing projects, tracking tasks on a Kanban board and building daily goal streaks.',
+    description:
+      'Built a productivity dashboard for developers using Next.js and TypeScript. Users can manage projects, move tasks across a drag-and-drop Kanban board and set daily goals with streak tracking. Data persists locally through a repository layer designed to be swapped for an ASP.NET Core REST API later.',
+    highlights: [
+      'Project management with search, status filters, sorting and grid/list views',
+      'Drag-and-drop Kanban board with five workflow stages',
+      'Daily goals with completion tracking, streaks and a 7-day progress view',
+      'Overview dashboard with live stats and charts',
+      'Form validation with Zod and persistent local storage',
+      'Light and dark themes with a responsive, keyboard-accessible layout',
+    ],
+    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Recharts', 'Zod'],
+    github: 'https://github.com/prachigarad/devpulse.git',
+    live: 'https://devorbit-pi.vercel.app/',
+    image: '/devpulse.png',
+  },
 ];
